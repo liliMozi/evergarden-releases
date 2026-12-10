@@ -2,6 +2,12 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.36 (2026-12-10)
+
+### Fixes / 问题修复
+- 修复了 Windows 下主页「桌宠」页签中桌宠缩略图空白不显示的问题。
+  - *Fixed an issue on Windows where desktop pet thumbnails appeared blank in the home Pets tab.*
+
 ## v1.3.35 (2026-12-10)
 
 ### What's New / 新功能
