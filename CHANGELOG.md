@@ -2,6 +2,22 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.39 (2026-12-10)
+
+### What's New / 新功能
+- 如果你曾通过应用内反馈提交过问题，升级到包含修复的新版本后会收到「你上次反馈的问题已解决」提示；主面板标题栏同时新增一次性插件导入引导入口。
+  - *When an update fixes an issue you previously reported through in-app feedback, Evergarden now lets you know after updating, and adds a quick titlebar shortcut to discover wallpaper-import plugins.*
+- 桌宠 0.1.10 支持角色坐在窗沿或小板凳上直接思考、掏出小本本写字与翻找素色小布包而不再突然站起，并为全部联动气泡补齐六国语言文案。
+  - *Desktop Pets 0.1.10 keeps companions seated on window ledges or wooden stools while thinking, writing in a pocket notebook, or rummaging through a small linen pouch, and localizes all speech bubbles across six languages.*
+
+### Fixes / 问题修复
+- 修复了点击桌面快捷方式或开始菜单图标无法唤起主界面的问题，并改进了开机自启开关的写入与状态校验，被系统或安全软件拦截时会直接给出提示，不再关闭设置后弹回关闭。
+  - *Clicking the desktop shortcut or Start menu icon now opens and brings the main window to the front, and toggling 'Open at login' verifies Windows startup settings immediately instead of resetting after closing Settings.*
+- 修复了中文等非英文用户名路径下的场景壁纸音频播放、动态 GIF 缩略图加载、Windows 11 24H2 桌面图标层级回退，以及开启系统专注助手时晴天树影静止的问题。
+  - *Fixed Wallpaper Engine audio playback under non-English user folders, animated GIF previews, Windows 11 24H2 desktop-icon layering, and Sunny tree motion pausing while Focus Assist is active.*
+- 优化了全部桌宠角色趴睡时的呼吸起伏动画，消除两帧之间的体型大小跳变。
+  - *Smoothed the sleeping breathing animation across all desktop pets so characters rise and fall gently without changing size.*
+
 ## v1.3.38 (2026-12-10)
 
 ### What's New / 新功能
