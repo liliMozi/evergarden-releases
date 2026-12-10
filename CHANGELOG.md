@@ -2,6 +2,24 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.37 (2026-12-10)
+
+### What's New / 新功能
+- 「设置 → 关于」新增「每 15 分钟」自动检查更新频率与「更新通道」（稳定版 / 测试版 Beta）切换。
+  - *Added an 'Every 15 minutes' automatic update check option and a Stable / Beta update channel selector in Settings → About.*
+- 新版本后台下载就绪后，主面板标题栏会直接出现「重启更新」按钮，一键即可完成升级。
+  - *Added a 'Restart to Update' button in the top titlebar once a new version is downloaded and ready, so you can update in a single click.*
+- 新增分层免重启界面热更新与自动回滚保护：后续纯界面改进会在不重启应用、不中断动态壁纸的情况下静默生效。
+  - *Added layered zero-restart UI hot-updates with automatic rollback protection, so future interface-only improvements apply smoothly without restarting Evergarden or interrupting your wallpapers.*
+
+### Fixes / 问题修复
+- 修复了 Windows 下多段视频互动壁纸在视频片段切换瞬间偶尔闪黑的问题。
+  - *Fixed brief black flashes between video segments in multi-clip interactive wallpapers on Windows.*
+- 修复了缩窄面板窗口时，折叠的单行分区（如「未归类」）会短暂将下方分区往下挤一格再跳回的问题。
+  - *Fixed a brief layout jump where shrinking the panel width could momentarily push sections below a collapsed row downward.*
+- 优化了慢速网络与系统代理下的更新下载稳定性，切换更新通道时会立即取消进行中的下载并刷新状态。
+  - *Improved update download reliability over slower connections and system proxies, and ensured switching update channels immediately cancels in-progress downloads and refreshes status.*
+
 ## v1.3.36 (2026-12-10)
 
 ### Fixes / 问题修复
