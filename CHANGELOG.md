@@ -2,6 +2,20 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.40 (2026-12-11)
+
+### What's New / 新功能
+- 打开 Evergarden 后会自动在后台静默下载内置壁纸，点选即可直接应用，无需等待。
+  - *Built-in wallpapers now download automatically in the background after opening Evergarden, so you can apply them right away without waiting.*
+- 桌宠 0.1.11 将全部五只内置角色重绘为原生像素画并配齐趴睡小枕头，同时开放自定义日常待机动作，创作者可自由扩展更多站立或坐姿动作。
+  - *Desktop Pets 0.1.11 redraws all five built-in companions as crisp native pixel art with cozy sleeping pillows, and opens up custom standing or seated daily idle animations for pet creators.*
+- 「设置 → 账号 → 充值」现已支持直接输入爱发电订单号核销入账，与充值卡密和 Pro 激活码统一入口。
+  - *Settings → Account → Top Up now accepts Afdian order numbers in addition to top-up gift cards and Pro activation codes.*
+
+### Fixes / 问题修复
+- 进一步加固了应用内问题反馈与修复回执的文本过滤，保障诊断内容与提示信息安全可靠。
+  - *Strengthened input sanitization for in-app feedback and resolved-issue receipts to keep diagnostic reports clean and safe.*
+
 ## v1.3.39 (2026-12-10)
 
 ### What's New / 新功能

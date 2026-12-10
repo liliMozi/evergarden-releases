@@ -51,7 +51,9 @@ Each pet folder contains:
     "carried":  { "frames": [10], "fps": 1.0 },
     "fall":     { "frames": [11], "fps": 1.0 },
     "thinking": { "frames": [12, 13], "fps": 1.2 },
-    "happy":    { "frames": [14, 15], "fps": 3.0 }
+    "happy":    { "frames": [14, 15], "fps": 3.0 },
+    "stretch":  { "frames": [16, 17], "fps": 1.5, "ambient": true, "ambientWeight": 1.0, "durationSeconds": 4.5 },
+    "sip-tea":  { "frames": [18, 19], "fps": 1.2, "ambient": true, "seated": true, "durationSeconds": 6.0 }
   },
   "settings": [
     { "key": "greeting", "title": "Greeting text", "type": "string", "default": "Meow~" }
@@ -83,9 +85,10 @@ Each pet pack is a self-contained sub-plugin ("plugin of plugins"). The Desktop 
 
 Limits enforced by the loader:
 - `sprites.png` (or each per-state PNG): max 8 MiB, max 2048×2048 px.
-- `frameWidth` / `frameHeight`: 16..512 px; `displayScale`: 0.5..4.0.
+- `frameWidth` / `frameHeight`: 16..512 px (native `288×288` coarse pixel art with `displayScale: 0.5` is supported alongside `72×72` with `displayScale: 2.0`); `displayScale`: 0.25..4.0.
 - All file paths must stay inside the pet directory (no `..` or absolute paths).
-- At minimum, `idle` must be defined; missing optional states fall back cleanly to `idle`.
+- **Only `idle` is mandatory**; missing optional states fall back cleanly to `idle`.
+- **Custom daily idle actions**: you can add arbitrary custom state names matching `^[a-z0-9][a-z0-9_-]{0,47}$` in `"states"` with optional `"ambient": true` (or `"ambientWeight": 0..10`), `"durationSeconds"` (`0.5..60`s), and `"seated": true` (for seated animations on window ledges or the floor stool). Custom states play randomly during normal idle cycles and return smoothly to `idle`/`sit`, and can also be triggered directly via `command_pet`, `pet.command` (`pose`), `agent.state`, `actions[]`, and `interactions[]`.
 
 ## 2. Generating Crisp Japanese Anime Pixel-Art Sprites
 
