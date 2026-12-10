@@ -179,11 +179,24 @@ Never instruct the LLM to call `signals_publish` inside its reasoning loop just 
 - **States & recommended TTLs** (TTL guarantees the pet returns to normal even if a session terminates abruptly):
   - `thinking` — `--ttl-seconds 45` (Agent started reasoning / prompt submitted)
   - `working` — `--ttl-seconds 45` (Agent is executing a tool / editing / running commands)
+  - `writing` — `--ttl-seconds 45` (Agent is writing code, editing files, or running commands at the study desk)
+  - `rummaging` — `--ttl-seconds 45` (Agent is searching, reading files, or looking up information at the study desk)
   - `happy` or `done` — `--ttl-seconds 8` (Agent finished its turn)
   - `error` — `--ttl-seconds 10` (A tool failed or needs attention)
   - `idle` — `--ttl-seconds 5` (Explicitly return to resting/wandering)
 
 ## 3. Ready-to-Use Hook Configurations
+
+### 0. Hana / 小花 (Built-In Zero-Config — No Hook Setup Needed)
+
+Hana (小花) connects to Evergarden Desktop Pets automatically whenever both apps are open on macOS or Windows:
+
+- **Zero configuration**: Works out of the box with no hook files, `PATH` setup, or manual toggle required.
+- **Zero interference**: Runs passively on the host side (`0` extra tokens, `0` extra tool calls, `0` subprocess spawns, and zero background overhead when Evergarden is closed).
+- **Automatic companion reactions**:
+  - On connect, Hana waves hello (`:wave:`) and automatically wakes onto your desktop unless you manually turned her off.
+  - Mirrors thinking (`...`), rummaging through books at a warm wooden study desk (`:search:`), writing at the study desk (`:pen:`), multi-agent collaboration greetings, error alerts (`:!:`), and completion (`:heart:`).
+- **Do NOT** add shell hooks or instruct Hana's model to call signal commands manually.
 
 ### A. Claude Code (`~/.claude/settings.json`)
 

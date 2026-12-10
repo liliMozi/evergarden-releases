@@ -2,6 +2,22 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.38 (2026-12-10)
+
+### What's New / 新功能
+- 桌宠 0.1.9 现支持与小花零配置自动联动：同时打开即可自动打招呼唤醒，并为全部桌宠角色新增暖木书桌伏案写字与翻找资料动作。
+  - *Desktop Pets 0.1.9 now links with Hana automatically out of the box with no setup required, wakes your companion onto the screen on connect, and adds warm wooden study-desk writing and book-rummaging animations for all pets.*
+- 新增隐私安全的启动异常与崩溃诊断上报，便于更快定位并修复版本稳定性问题。
+  - *Added privacy-safe startup and crash diagnostics so update stability issues can be spotted and resolved faster.*
+
+### Fixes / 问题修复
+- 调优了桌宠对话气泡的高度，使其在站立、坐窗沿与趴睡等姿态下都自然贴合在角色头顶上方。
+  - *Adjusted desktop pet speech bubbles so they sit snugly just above each character's head across standing, window-sitting, and napping poses.*
+- 修复了从系统托盘快速切换暂停、静音或调节音量时偶发的界面卡顿问题。
+  - *Fixed a rare freeze when toggling pause, mute, or volume quickly from the system tray menu.*
+- 消除了桌宠在静止休息或全部收起时的后台轮询唤醒，显著降低闲置时的处理器与电量开销。
+  - *Eliminated background polling in Desktop Pets when characters are resting or hidden, reducing idle energy and processor usage.*
+
 ## v1.3.37 (2026-12-10)
 
 ### What's New / 新功能
