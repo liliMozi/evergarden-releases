@@ -1,0 +1,16 @@
+name: Feature Request / 功能建议
+description: Suggest a new feature or improvement for Evergarden
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Feature idea / 功能描述
+      description: What would you like Evergarden to do, and how would it help your workflow?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context / 补充说明
+      description: Optional screenshots, mockups, or examples.

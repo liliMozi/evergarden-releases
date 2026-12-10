@@ -1,0 +1,33 @@
+name: Wallpaper Engine Compatibility / WE 壁纸兼容反馈
+description: Report a Wallpaper Engine wallpaper rendering or audio compatibility issue
+labels: ["we-compat"]
+body:
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System / 操作系统
+      options:
+        - macOS (Apple Silicon)
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Evergarden Version / 版本号
+      placeholder: "e.g. v1.3.35"
+    validations:
+      required: true
+  - type: input
+    id: wallpaper_type
+    attributes:
+      label: Wallpaper Type / 壁纸类型
+      placeholder: "scene / video / web"
+  - type: textarea
+    id: details
+    attributes:
+      label: Symptoms / 现象描述
+      description: Describe visual glitches, audio issues, or missing effects. Please do not include private local file paths.
+    validations:
+      required: true

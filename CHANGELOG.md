@@ -1,0 +1,267 @@
+# Changelog / 更新日志
+
+All notable releases of **Evergarden** for macOS and Windows.
+
+## v1.3.35 (2026-12-10)
+
+### What's New / 新功能
+- 主面板右上角首次展示「让 Agent 控制」显性按钮，方便第一时间发现 AI 助手联动；点击打开一次后自动收纳回「…」菜单，保持顶栏清爽。
+  - *Added a first-time 'Let Agent Control' button in the top-right titlebar so new users can discover AI assistant control right away; after your first visit it neatly retracts into the '…' menu.*
+- 插件现可直接向你的 AI 助手开放自定义动作，让助手直接控制插件能力（桌宠插件已率先支持列出桌宠与指挥动作）。
+  - *Plugins can now expose custom actions directly to your AI assistant, starting with Desktop Pets' pet listing and pet command actions.*
+- 桌宠 0.1.8 现已内置四位新同伴（Claude 娘、Gemini 娘、GPT 娘、小花），与鲸鱼娘一同出现在主页「桌宠」栏可一键唤醒；在无窗口的空白处坐下时会自动垫一张像素风小木板凳不再悬空，轻轻晃动它们停靠的窗口还会触发俏皮互动反应。
+  - *Desktop Pets 0.1.8 now includes four new AI companions (Claude, Gemini, GPT, and Hana) built right in alongside Whale Girl, gives floor-sitting pets a cozy little wooden stool so they never float in mid-air, and adds a playful reaction when you gently shake their window.*
+- 「插件」页面新增「自动更新」开关（默认开启）与「检查更新」按钮：开启时自动更新无新增权限的新版本，关闭后可在插件列表或详情页手动更新。
+  - *Added an Automatic updates switch (on by default) and a Check for Updates button on the Plugins page so you can choose between seamless updates and manual control.*
+
+### Fixes / 问题修复
+- 修复了 Windows 下 Evergarden 以管理员权限运行时桌宠插件可能无法启动的问题。
+  - *Fixed a Windows startup issue where Desktop Pets could fail to launch when Evergarden ran with elevated privileges.*
+- 修复了 Wallpaper Engine 场景壁纸音频滑条（如 0–100 刻度的雨声）轻微拖动即满音量的问题，统一了 Agent 指引页按钮尺寸，并精简了反馈提交成功提示。
+  - *Fixed Wallpaper Engine scene sound sliders (such as rain volume on a 0–100 scale) jumping straight to full volume, unified button sizes in the Agent guide, and simplified the feedback confirmation notice.*
+
+## v1.3.34 (2026-12-10)
+
+### What's New / 新功能
+- 安装桌宠插件后，主页新增「桌宠」专属标签栏：卡片默认静卧省电，悬停时唤醒微动画预览，支持一键开关与快捷配置。
+  - *Added a dedicated Desktop Pets tab on the main panel when the Desktop Pets plugin is installed: pets rest quietly at idle, wake with a gentle preview animation on hover, and support one-click toggling and quick settings.*
+- 首页第一栏更名为「壁纸与包」，将「Evergarden 内置」与「来自市场」清晰分区展示，「本地」栏专注于你自行导入的壁纸。
+  - *Renamed the first home tab to Wallpapers & Packs, grouping Evergarden built-in packs and Market downloads into clear sections while keeping the Local tab focused on your own imports.*
+- 精简「设置 → 账号」布局：余额与赠金合并为一行展示，在账户余额下方新增「投稿」入口，邀请码旁改为行内复制小图标，并移除账号卡片上多余的刷新按钮。
+  - *Streamlined Settings -> Account: merged balance and bonus credit onto one row, placed Submit directly below account balance, added an inline copy icon next to your referral code, and removed the redundant refresh button on the account card.*
+- 桌宠 0.1.7 带来更灵动的自主散步与窗沿轻跳、多只桌宠相遇或协助 AI 任务时的趣味互动、原生多语种对话气泡，以及大幅降低的日常渲染与待机占用。
+  - *Desktop Pets 0.1.7 adds livelier autonomous strolling and playful window-edge drops, companion interactions when multiple pets meet or assist with AI tasks, native multi-language speech bubbles, and significantly lower idle CPU and rendering overhead.*
+
+### Fixes / 问题修复
+- 修复了行走中的桌宠可能持续把另一只休息中的同伴推着走的问题，并确保对话气泡清晰显示中文、日文、韩文与西里尔文字而不再出现缺字方块。
+  - *Fixed an issue where a walking desktop pet could keep pushing another resting companion across the screen, and ensured speech bubbles display Chinese, Japanese, Korean, and Cyrillic text cleanly without missing-character boxes.*
+
+## v1.3.33 (2026-12-10)
+
+### What's New / 新功能
+- 右上角菜单的「设置」下方新增「让 Agent 控制」入口，点开独立四步指引面板即可直接开启开关、安装命令行工具，并一键复制提示词让你的 AI 助手自动完成连接配置并带你了解定时或按场景换壁纸等玩法。
+  - *Added a "Let an Agent control" entry in the top-right menu right below Settings, opening a dedicated 4-step guide where you can turn on Agent control, install the command-line tool, and copy a ready-to-use prompt so your AI assistant can set up the connection and walk you through wallpaper automations.*
+- 内置指南与插件自带的创作技能现在会直接共享给已连接的 AI 助手和命令行；桌宠插件 0.1.6 直接提供桌宠创作技能，无需再手动导出。
+  - *Built-in guides and plugin-provided skills are now shared directly with connected AI assistants and the command line; Desktop Pets 0.1.6 now provides its pet-creation skill automatically without needing manual export.*
+- 壁纸新增简短的场景与氛围描述，方便 AI 助手一眼挑出贴合当下心情或天气的壁纸，也能为你的本地壁纸补写描述；AI 助手还支持逛官方和已订阅的市场，并在你确认后协助下载壁纸。
+  - *Wallpapers now carry short scene-and-mood descriptions so AI assistants can pick matching wallpapers at a glance or add descriptions to your local wallpapers, and assistants can also browse official and subscribed markets to help download wallpapers with your confirmation.*
+- 为刊物展开与收起时的底部提示加入了同步进出场动效，并精简了社区插件的卡片说明。
+  - *Added a synchronized enter/exit animation for the footnote when opening or closing a journal stack, and tightened community plugin descriptions.*
+
+## v1.3.32 (2026-12-10)
+
+### What's New / 新功能
+- 市场的「刊物」栏现在与壁纸、插件共用顶部来源栏与搜索框，切换分类时界面不再跳动，也支持直接搜索刊物。
+  - *The Journals tab in Market now shares the top source bar and search box with Wallpapers and Plugins, keeping the layout steady when switching tabs and letting you filter journals directly.*
+- 优化了「成为创作者」指引弹窗的排版，并更新了发给 AI 助手的引导内容，让第一次制作壁纸的创作者能先了解可做的形式并获得循序渐进的协助。
+  - *Refined the "Become a creator" dialog layout and updated its AI assistant guide so first-time creators get a clearer introduction to wallpaper formats and step-by-step guidance.*
+
+### Fixes / 问题修复
+- 修复了选择有效的 PNG 图片作为账号头像时仍提示格式不支持的问题。
+  - *Fixed an issue where selecting a valid PNG image for an account avatar could still report an unsupported image format.*
+- 修复了 macOS 打开控制面板时，顶部显示器条中当前选中的屏幕卡片偶尔显示白屏、需要点选其他屏幕才刷出缩略图的问题。
+  - *Fixed an issue on macOS where the selected display card in the top strip could stay blank white when opening the panel until another display was clicked.*
+- 修复了 Windows 端交互式桌面壁纸无法响应点击，以及互动动画结束切回常态时偶发短暂黑屏的问题。
+  - *Fixed issues on Windows where interactive desktop wallpapers did not respond to clicks and could briefly flash black when returning to the idle loop.*
+
+## v1.3.31 (2026-12-10)
+
+### What's New / 新功能
+- 壁纸插件现在支持为单张壁纸添加右键菜单动作，并可在不联网的情况下预填内置脱敏反馈弹窗（配合 WE Bridge 1.0.5 新增「上报兼容性问题」右键入口）。
+  - *Wallpaper plugins can now add right-click actions to individual wallpapers and prefill Evergarden's built-in sanitized feedback form without needing network access (paired with WE Bridge 1.0.5's "Report compatibility issue" action).*
+- 「设置 → 关于」新增「成为创作者」指引，支持一键复制打包与投稿说明。
+  - *Added a "Become a creator" guide in Settings → About so creators can copy ready-to-use instructions for packing and submitting wallpapers.*
+
+### Fixes / 问题修复
+- 修复了深色模式冷启动及切换外观时面板短暂闪白的问题。
+  - *Fixed dark-mode startup and appearance sync so opening the panel or switching themes no longer flashes bright.*
+- 修复了切换或点击交互式场景壁纸时偶发卡死或黑屏的问题。
+  - *Fixed a freeze and black-screen issue that could occur when switching or clicking interactive scene wallpapers.*
+- 优化了 Windows 安装器创建快捷方式的可靠性，即使桌面或开始菜单快捷方式写入受阻也能顺利完成安装。
+  - *Improved Windows installer shortcut creation reliability so installation completes cleanly even when desktop or Start Menu shortcuts cannot be written.*
+
+## v1.3.30 (2026-12-09)
+
+### What's New / 新功能
+- 插件市场新增社区插件学习交流说明与侵权联系下架入口。
+  - *Added a concise study-and-exchange notice and takedown contact in the Plugin Market.*
+
+### Fixes / 问题修复
+- 完善了插件操作异常的日志记录与诊断上报信息，并在官方插件市场同步上线了 Windows 版下载组件修复。
+  - *Improved plugin command error logging and diagnostics so issues include clear plugin context, alongside a Windows downloader fix in the official plugin market.*
+
+## v1.3.29 (2026-12-09)
+
+### What's New / 新功能
+- 账号头像上传现在支持 WebP、HEIF、GIF 等更多常见图片格式。
+  - *Account avatar upload now supports WebP, HEIF, GIF, BMP, TIFF, and AVIF images in addition to PNG and JPEG.*
+
+### Fixes / 问题修复
+- 修复了选择有效的 PNG 头像图片时误提示格式不支持的问题。
+  - *Fixed an issue where selecting a valid PNG avatar could incorrectly report an unsupported file format.*
+- 修复了 Windows 上部分显示器显示为原始设备编号的问题，改为展示显示器名称或清晰标签。
+  - *Improved monitor name detection on Windows so screens show readable names instead of raw device paths.*
+- 提升了 Windows 下插件的启动稳定性，并让问题反馈始终附带插件状态与近期异常日志。
+  - *Improved plugin startup reliability on Windows and ensured feedback reports always include plugin status and recent error logs.*
+
+## v1.3.28 (2026-12-09)
+
+### What's New / 新功能
+- 设置 → 关于新增「问题反馈」入口：支持填写说明与可选联系方式，发送前可预览经本机脱敏处理的最近 10 分钟日志并一键提交。
+  - *Added one-click Send feedback in Settings → About: describe an issue or suggestion, preview locally sanitized logs from the last 10 minutes, and send directly.*
+- 新注册 7 天内的账号现在可在「设置 → 账号 → 邀请好友」补填好友邀请码，绑定后双方立得赠金。
+  - *Newly registered accounts can now enter a friend's invite code within 7 days in Settings → Account so both accounts immediately receive the invite reward.*
+
+### Fixes / 问题修复
+- 修复了设置窗口顶部标签栏偏右不居中的排版问题。
+  - *Fixed an alignment issue in the Settings window top bar where the category tabs shifted off-center.*
+- 修正了不支持的壁纸提示在 Windows 上误显示「这台 Mac」的问题，统一改为「这台电脑」。
+  - *Replaced Mac-specific wording in unsupported wallpaper tooltips with neutral device wording so Windows no longer says Mac.*
+- 优化了邮箱验证码登录的错误提示，并在每个刊物内页底部补充了「订阅期间下载的内容可以永久使用」说明。
+  - *Improved sign-in email delivery feedback and added a quiet note at the bottom of each journal page confirming that downloaded wallpapers stay yours to keep.*
+
+## v1.3.27 (2026-12-09)
+
+### What's New / 新功能
+- 新增桌宠支持，官方「桌宠」插件同步上架市场：可在桌面同时养一只或多只互动桌宠，支持停靠窗口顶边与 macOS Dock、自由拎起拖拽、导入自定义桌宠包，并与外部 Agent 联动。
+  - *Added Desktop Pets support and launched the official Desktop Pets plugin in the Market: keep one or more interactive companions on your desktop, dock them on windows or the macOS Dock, drag them around, import custom pet packs, and connect with external Agents.*
+- 重新整理了插件管理页：支持进入独立详情与子项设置页、放大插件图标、优化权限列表排版，拖入或双击插件包时自动识别安装。
+  - *Redesigned the Plugins view with dedicated detail pages, larger plugin icons, clearer permission lists, and automatic recognition when dragging or opening plugin packages.*
+
+### Fixes / 问题修复
+- 修复了 macOS 下按 Cmd+H 会连带隐藏桌面壁纸的问题，现在只会隐藏控制面板。
+  - *Pressing Cmd+H on macOS now hides only the Evergarden control panel without hiding your desktop wallpapers.*
+
+## v1.3.26 (2026-12-09)
+
+### What's New / 新功能
+- 向局域网内其他设备的屏幕发送壁纸时，顶部屏幕卡片会立即显示目标壁纸，并在中央浮现圆形进度环，直至对方应用完成。
+  - *Sending a wallpaper to another device on your local network now previews it immediately on that screen card with a circular progress ring until applied.*
+
+### Fixes / 问题修复
+- 调整了显示器卡片音量条顶部的留白，拉到最高音量时滑块不再紧贴上沿。
+  - *Added breathing room at the top of the display card volume slider so the handle no longer touches the top edge at 100%.*
+
+## v1.3.25 (2026-12-09)
+
+### What's New / 新功能
+- 同账号局域网多设备联动：登录同一 Evergarden 账号的 Mac 与 Windows 在同一 Wi-Fi 下自动发现彼此，顶部显示器条新增叠放远端设备卡片与平滑进出场动效，支持直接把壁纸拖到另一台电脑上播放或调节音量；可在「设置 → 账号」管理可信设备。
+  - *Local network multi-device control: Mac and Windows computers signed into the same Evergarden account discover each other automatically on local Wi-Fi, appear as neatly stacked cards in the top display strip with smooth appearance animations, and let you drag wallpapers across computers or adjust remote volume directly. Manage trusted devices in Settings → Account.*
+- 壁纸设置与笔记云同步：已登录账号的电脑之间可自动同步壁纸的个性化设置与保存的笔记内容。
+  - *Account cloud sync for wallpaper settings and saved notes: your wallpaper adjustments and notes now stay in sync across signed-in computers.*
+- 「设置 → 屏幕」新增晴天滤镜全局快捷键，随时一键开关窗影阳光效果。
+  - *Added a global keyboard shortcut for toggling the Sunny filter in Settings → Display.*
+- 上传账号头像时新增圆形裁切与自动图片压缩，选大图也能轻松直接保存。
+  - *Added circular avatar cropping and automatic image compression when choosing an account avatar.*
+
+### Fixes / 问题修复
+- 精简了「设置 → 账号」里的 Pro 授权与邀请好友排版，《常青园刊》升级为更大方的拍立得风格大封面，更新预览图支持本地缓存，设置下拉框与说明文字也更清爽。
+  - *Refined the Account, Pro license, and Invite Friends cards, gave Evergreen Journal a larger postcard-style cover, added local caching for update preview images, and simplified settings menus and descriptions.*
+- 大幅提升了 Windows 端高清图片壁纸的切换速度，多块屏幕显示同一张壁纸或纯色壁纸时内存与显存占用显著降低。
+  - *Significantly faster high-resolution image wallpaper switching and lower multi-monitor memory use on Windows.*
+- 强化了弱网 Wi-Fi 下跨设备发送大视频壁纸的断点续传与稳定性，并为 Windows 安装程序补齐了专用网络局域网放行配置。
+  - *Improved transfer reliability and automatic resume when sending large video wallpapers across devices over unstable Wi-Fi, and added automatic local-network firewall setup for elevated Windows installs.*
+
+## v1.3.24 (2026-12-09)
+
+### What's New / 新功能
+- Pro 授权与早鸟领取统一绑定账号（免费版仍免登录）：在 Mac 与 Windows 上登录同一账号即可自动共享同一个支持者编号，最多支持 3 台设备（早鸟 2 台），无需再手动保管找回码。
+  - *Unified Pro licenses with your Evergarden account (the free edition remains sign-in free): sign in on Mac and Windows with the same account to share one supporter number across up to 3 computers (2 for early-bird) without keeping recovery codes.*
+- 新增后台自动核验与 30 天离线宽限：出差或断网时 Pro 功能最长可继续离线使用 30 天，重新连网后自动恢复；退出登录时本机 Pro 状态会同步收回。
+  - *Added automatic background Pro verification with a 30-day offline grace period: your Pro features stay active offline for up to 30 days while traveling and restore automatically once reconnected, and signing out cleanly releases Pro on that computer.*
+- 重复付费激活码支持当场三选一：账号已是 Pro 时再次输入未激活的付费激活码不会消耗原码，可直接选择「保留原码送给朋友」「按原购买价换成账号赠金」或「退成等值兑换码」。
+  - *Added three choices when entering an unused paid Pro code on an account that already has Pro: keep the code untouched for a friend, convert its original purchase value into bonus credit, or turn it into a single-use gift code of the same value.*
+- 已退兑换码支持未兑换重发：若不慎遗失且尚未被他人兑换，可在「设置 → 账号 → 账户余额」查看状态，并作废旧码重发一枚等值新码。
+  - *Issued gift codes can now be reissued if lost before redemption: check status and revoke-and-reissue unused codes directly in Settings → Account → Balance.*
+
+### Fixes / 问题修复
+- 优化了尚未绑定账号的既有早鸟授权升级体验：登录账号后自动认领原有支持者编号，编号不会丢失。
+  - *Smoothed the transition for existing unbound early-bird Pro devices: signing in automatically links your existing supporter number to your account without losing your number.*
+- 优化了多设备超出上限后的同步表现：被替换的旧设备会清晰收回状态，不再与新设备互相顶替。
+  - *Improved multi-device sync when exceeding the active device limit: a replaced older device cleanly clears its Pro status instead of repeatedly competing with newer devices.*
+
+## v1.3.23 (2026-12-08)
+
+### What's New / 新功能
+- 新增书卷感版本更新弹窗：跨版本升级后，自动按「新功能」与「问题修复」汇总你上次版本以来的全部变化（仅显示当前系统相关内容），也可随时在「设置 → 关于 → 更新日志」中翻阅完整历史。
+  - *Added an editorial What's New dialog: after upgrading across one or more versions, all changes since your previous version are automatically grouped under New features and Bug fixes for your system, and full history is always available in Settings → About → What's new.*
+- 重构「设置 → 账号」布局，将各块业务拆清为「账号」「账户余额」「Evergarden Pro」与置于底部的「邀请好友」四张独立卡片。
+  - *Reorganized Settings → Account into four distinct cards — Account, Balance, Evergarden Pro, and Invite friends at the bottom — so each area stays clean and focused.*
+- 「账户余额」拆分为「余额」与「赠金」两行：余额旁新增「充值」入口，支持在应用内直接兑换充值卡密；赠金行仅保留纯粹的抵扣说明。
+  - *Split Balance into separate Balance and Bonus credit rows: added an in-app Top up action beside Balance for redeeming card codes, and kept Bonus credit focused strictly on complimentary credit.*
+- 邀请奖励规则移至「邀请好友」卡片的专属邀请码下方，清晰展示双方各得的赠金金额与已邀人数。
+  - *Moved the referral reward explanation directly under your invite code in the Invite friends card, showing the bonus amount both sides earn and your invited count.*
+- 刊物续订归回刊物卡片：在「市场 → 刊物」或「设置 → 壁纸」点击《常青园刊》的「续订」时，余额足够可直接用账户余额顺延 30 天，不再占用账号页赠金栏。
+  - *Moved journal renewal back to journal cards: clicking Renew on Evergreen Journal in Market → Journals or Settings → Wallpaper now lets you extend by 30 days using your account balance whenever available.*
+
+### Fixes / 问题修复
+- 修复了免费账号连续下载官方刊物试看壁纸时，单个大文件因分段下载误触发每小时次数限制的问题。
+  - *Fixed an issue where downloading large official journal preview packs on a free account could hit the hourly download limit too early.*
+- 加固了账号登录、邀请奖励与订单核销流程的安全校验与异常提示，服务高峰期会给出更明确的繁忙提示。
+  - *Hardened validation across account sign-in, referral rewards, and order verification, with clearer busy notices during traffic spikes.*
+
+## v1.3.22 (2026-12-08)
+
+### Fixes / 问题修复
+- 修复了展开或收起壁纸分组、刊物封面时，卡片四角短暂闪黑的问题。
+  - *Fixed brief black corners when expanding or collapsing wallpaper groups and journal covers.*
+- 修复了在壁纸页展开或收起分组时，底部短暂闪出横向滚动条的问题。
+  - *Fixed a horizontal scrollbar briefly flashing at the bottom of the wallpaper page when expanding or collapsing groups.*
+
+## v1.3.21 (2026-12-08)
+
+### What's New / 新功能
+- 新增壁纸状态记忆：切换壁纸或重启应用后，3D 太阳系的当前星球、视角与实时开关等调整会自动恢复，不再回到初始画面。
+  - *Wallpapers now remember your interactive state: after switching wallpapers or restarting, your selected planet, camera view, and real-time toggle in the 3D Solar System restore automatically.*
+- 支持在壁纸设置中查看并一键清除单个壁纸保存的数据。
+  - *Added a way to inspect and clear saved data for an individual wallpaper from its settings.*
+- 支持在「设置 → 账号」中点击或拖入图片更换头像并跨设备同步，新增好友邀请卡片。
+  - *In Settings → Account, click or drop an image to set a synced profile avatar, and view your friend invite card directly inside the app.*
+- 市场顶部标签整理为「壁纸 / 刊物 / 插件」，「设置 → 壁纸」中以独立卡片展示已购刊物。
+  - *Reorganized Market tabs into Wallpapers, Journals, and Plugins, and listed your purchased journals as dedicated cards under Settings → Wallpaper.*
+- 「设置 → 关于」新增匿名使用统计频率选项（每周一次 / 每天一次 / 永不）。
+  - *Added an anonymous diagnostics frequency selector (Weekly, Daily, or Never) under Settings → About.*
+- 「设置 → 通用」新增命令行控制工具安装入口，动态壁纸创作指南扩充至 10 章。
+  - *Added a one-click command-line tool installer under Settings → General and expanded the live wallpaper authoring guide to 10 chapters.*
+
+### Fixes / 问题修复
+- 修复了鼠标悬停在壁纸卡片上时，外侧四角短暂闪黑的问题。
+  - *Fixed brief black outer corners when hovering over wallpaper cards.*
+
+## v1.3.20 (2026-12-08)
+
+### What's New / 新功能
+- 优化主面板重开体验：面板闲置回收后再次打开时，会先瞬时显示上次关闭前的画面并平滑过渡，减少等待感。
+  - *Smoother panel reopening: after idle memory release, reopening the panel immediately shows the previous frame and cross-fades cleanly instead of waiting on a blank screen.*
+- 简化自动更新设置：开启自动检查更新后会自动在后台预下载新版本，重启即可完成升级。
+  - *Simplified automatic updates: whenever automatic checks are enabled, new versions download quietly in the background and apply on restart.*
+- 托盘图标改为左键双击打开主面板、右键打开快捷菜单，避免误触弹窗。
+  - *Tray icon now opens the main panel on double-click and opens the quick menu on right-click, preventing accidental popups.*
+- 菜单栏快捷菜单改为左边缘对齐图标并向右展开，靠近屏幕右侧时自动贴边翻转。
+  - *Menu bar quick menu now aligns its left edge to the menu bar icon and expands rightward, flipping cleanly near the right edge of the screen.*
+
+### Fixes / 问题修复
+- 进一步降低了静态背景层较多的动态壁纸的日常渲染消耗。
+  - *Further reduced everyday rendering workload for animated wallpapers with multiple static background layers.*
+
+## v1.3.19 (2026-12-08)
+
+### What's New / 新功能
+- 大幅提升官方刊物壁纸的下载速度。
+  - *Dramatically sped up downloads for official journal wallpaper packs.*
+- 面板闲置 2 分钟后自动释放后台界面内存，日常驻留更轻盈。
+  - *The main panel now automatically releases background interface memory after 2 minutes of idle time, keeping background usage lighter.*
+- 降低 4K 视频与复杂动态场景壁纸播放时的处理器、显卡与内存占用；完全静止的场景不再重复绘制。
+  - *Lowered processor, graphics, and memory usage for 4K video and animated scene wallpapers; completely still scenes pause extra drawing.*
+
+### Fixes / 问题修复
+- 优化了无交互网页壁纸的待机表现，不再在后台持续检测鼠标位置。
+  - *Improved idle efficiency for non-interactive web wallpapers so they no longer poll cursor movement in the background.*
+
+## v1.3.18 (2026-12-08)
+
+### Fixes / 问题修复
+- 修复了部分社区动态壁纸中序列帧动画、音效播放与预设图层叠加显示异常的问题。
+  - *Fixed sprite animations, audio playback, and preset overlay layers displaying incorrectly in some community animated wallpapers.*
+- 改进了壁纸预览图读取，遇到损坏或缺失资源时更稳妥地跳过而不中断列表。
+  - *Improved wallpaper thumbnail loading to gracefully skip damaged or missing assets without interrupting your library list.*

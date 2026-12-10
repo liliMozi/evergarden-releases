@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official Website / 官网
+    url: https://evergarden.day
+    about: Download Evergarden and view product details
+  - name: Support Email / 邮件联系
+    url: mailto:support@evergarden.day
+    about: Account, billing, or private inquiries
