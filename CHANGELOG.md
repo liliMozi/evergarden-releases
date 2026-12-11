@@ -2,6 +2,22 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.42 (2026-12-11)
+
+### What's New / 新功能
+- 激活与充值弹窗现已自动识别 Pro 激活码、余额充值卡、好友邀请码与爱发电订单号，并会自动清理粘贴时带入的多余空格、全角符号与说明文字。
+  - *Activation and top-up dialogs now automatically recognize Pro keys, top-up cards, invitation codes, and Afdian order numbers, and clean up extra spaces or fullwidth punctuation when pasted.*
+- 新增紧急通知通道，遇到重要安全提醒或关键更新时可及时送达受影响的设备，平时保持静默不打扰。
+  - *Added a priority notice channel so urgent security advisories or critical update alerts can reach affected devices promptly when needed.*
+
+### Fixes / 问题修复
+- 优化了激活码输入走错入口、达到设备上限或网络临时波动时的提示，一眼就能看出原因与下一步做法。
+  - *Clearer, specific guidance when an activation code is entered in the wrong place, reaches its device limit, or hits a temporary network hiccup.*
+- 检查更新遇到短暂网络波动时会自动重试一次，减少偶发的检查失败。
+  - *Update checks now retry once automatically after a brief network interruption instead of failing right away.*
+- 优化了刊物与壁纸合集收起回叠时的投影过渡，阴影现已柔和渐现，动画更加连贯自然。
+  - *Stack shadows now fade in smoothly when collapsing Journal and wallpaper collections instead of popping in abruptly.*
+
 ## v1.3.41 (2026-12-11)
 
 ### What's New / 新功能
