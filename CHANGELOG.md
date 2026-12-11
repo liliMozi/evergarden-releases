@@ -2,6 +2,20 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.41 (2026-12-11)
+
+### What's New / 新功能
+- Windows 现已直接支持播放 Wallpaper Engine 3D 场景壁纸，画面流畅且显卡与内存占用相比传统方式降低约一半。
+  - *Windows now plays 3D Wallpaper Engine scenes directly on your desktop, with smooth motion and roughly half the graphics and memory footprint of traditional playback.*
+- 全面升级 Wallpaper Engine 场景特效与粒子模拟，内置与创意工坊壁纸的光影、拖尾、反射与散景光斑还原更细腻。
+  - *Upgraded Wallpaper Engine scene effects and particle simulation for richer lighting, trails, reflections, and soft bokeh across both built-in and Workshop wallpapers.*
+
+### Fixes / 问题修复
+- 桌宠 0.1.15 修复了鲸鱼娘欢呼动作脚底被裁切的问题，统一了她受惊思考时的视线朝向与翻包包方向，并清除了坐姿思考边缘的小残点。
+  - *Desktop Pets 0.1.15 restores Whale Girl's complete shoes during cheering animations, aligns her alert/thinking gaze and pouch direction with all other companions, and removes a stray edge mark on seated thinking.*
+- 修复了数十款 Windows Wallpaper Engine 场景壁纸中的画面错位、异常色块与变形问题。
+  - *Fixed misalignment, color blocks, and distortion across dozens of Wallpaper Engine scenes on Windows.*
+
 ## v1.3.40 (2026-12-11)
 
 ### What's New / 新功能
