@@ -2,6 +2,12 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.44 (2026-12-11)
+
+### Fixes / 问题修复
+- 修复了刊物、内置分组与已下载市场合集在收起回叠时阴影延迟跳出的问题，阴影现已随卡片聚拢过程平滑渐现，并统一了市场合集的展开与收起动画。
+  - *Fixed an issue where stack shadows appeared abruptly after collapsing Journal, built-in, and downloaded market collections; shadows now fade in smoothly as cards gather back into a stack, with unified expand and collapse animations for market collections.*
+
 ## v1.3.43 (2026-12-11)
 
 ### What's New / 新功能
