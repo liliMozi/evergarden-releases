@@ -2,6 +2,18 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.43 (2026-12-11)
+
+### What's New / 新功能
+- 桌宠（0.1.16）现可识别联动 Agent 执行终端命令与操作电脑的动作，并显示对应的状态气泡，不再统一显示为记笔记。
+  - *Desktop Pets (0.1.16) now recognize terminal commands and computer-use actions from connected Agents and show matching status bubbles instead of generic note-taking.*
+
+### Fixes / 问题修复
+- 修复了 Windows 在暂停状态下切换视频壁纸时可能打不开首帧的问题，并在遇到系统不支持的视频格式时给出更明确的提示。
+  - *Fixed an issue on Windows where switching to a video wallpaper while paused could fail to open the first frame, and improved messages when a video format is not supported by the system.*
+- 修复了 Windows 上以管理员权限启动时，Wallpaper Engine 动图缩略图可能无法显示的问题。
+  - *Fixed an issue on Windows where Wallpaper Engine GIF thumbnails could fail to display when Evergarden was launched with administrator privileges.*
+
 ## v1.3.42 (2026-12-11)
 
 ### What's New / 新功能
