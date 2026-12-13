@@ -36,7 +36,7 @@ Do not promise the user a specific power number: real usage depends on their mac
 3. For videos: make it loop cleanly (`loop`), add audio only if intended (`sound`), and encode for hardware decode (`video`).
 4. Run `wallpaper_check` (or `evergarden ctl wallpaper check --path <abs>`) on a video file or scene package directory. Only an `error` means Evergarden cannot show it.
 5. For a live scene package: run `wallpaper_preview` (or `evergarden ctl wallpaper preview --path <abs>`) to render and inspect PNG frames offline.
-6. Bundle into a `.evergarden` archive (`wallpaper_pack` / `evergarden ctl pack`), optionally import and preview locally, or submit to the official market (`wallpaper_submit` / `evergarden ctl submit`, see `deliver`).
+6. Save and package into Evergarden Creator Studio (`creator_project_save` / `evergarden ctl creator save`, or standalone `wallpaper_pack`), optionally import and preview locally. **Never submit to the official market unless the user explicitly and unambiguously instructs you to submit** (under the active safety gate, final upload is confirmed by clicking Submit inside Evergarden Creator Studio; see `deliver`).
 
 ## Sections
 
@@ -454,13 +454,13 @@ Use `wallpaper_pack` (CLI: `evergarden ctl pack --path <abs-dir> [--out <abs.eve
 
 1. **Check.** Run `wallpaper_check` (CLI: `evergarden ctl wallpaper check --path <abs>`) on a video file or scene package directory. An `error` means Evergarden cannot show it. `suggestion` and `note` items are advice: apply them when they fit the user's goal, and summarize any relevant trade-offs in plain words.
 2. **Preview (scenes).** For a live scene package, run `wallpaper_preview` (CLI: `evergarden ctl wallpaper preview --path <abs> --out <abs>/preview.png`) to render and inspect a PNG offline before importing.
-3. **Package.** Call `wallpaper_pack` (CLI: `evergarden ctl pack --path <abs-dir>`) to bundle a wallpaper or collection into a verified `.evergarden` archive (it automatically wraps single-wallpaper directories with `pack.json` and excludes `.DS_Store` and temporary files).
+3. **Save & Package to Creator Studio.** Call `creator_project_save` (CLI: `evergarden ctl creator save --path <abs> --title-zh "..." --title-en "..." --category nature --tags '["tag1","tag2"]'`) to register/update the wallpaper in Evergarden's local Creator Studio, run checks, and bundle a verified `.evergarden` archive (you can also run `wallpaper_pack` standalone). The project immediately appears in Evergarden's Creator Studio panel (`⋯ menu → Creator Studio`).
 4. **Import locally (optional).** Call `library_import` (CLI: `evergarden ctl library import --source local --paths '["<abs>"]'`) with absolute paths to files, wallpaper directories, or `.evergarden` archives. Optionally pass `folder` (from `library_folders`).
 5. **Show locally (optional).** Changing what is on the user's screen is their choice: ask first unless they already asked for it. Then call `stages_list` and `stages_apply` (CLI: `evergarden ctl stages list`, `evergarden ctl stages apply --stage <id> --source local --item <id>`).
-6. **Submit to the official market (two-step, optional).** If the creator wants to publish on the official Evergarden market (max 40 MiB `.evergarden` / `.egpack` pack archive):
-   - First call `wallpaper_submit` without `confirm` (CLI: `evergarden ctl submit --path <abs.evergarden> --title-zh "..." --title-en "..." --category nature --tags '["tag1","tag2"]' --contact "..."`) to run pre-flight checks and receive a summary and `confirmToken`.
-   - Show the summary to the user and upload only after they agree by passing `--confirm <token>` (or `confirm`).
-   - Check review status and feedback later via `submissions_list` (CLI: `evergarden ctl sub ls`).
+6. **Submit to the official market (hard safety gate — NEVER auto-submit).**
+   - **NEVER submit or attempt to submit a wallpaper unless the user explicitly and unambiguously instructs you to submit it to the official market.** By default, stop after saving and packaging the project into Creator Studio (`creator_project_save`) and let the user review it in the app.
+   - Under the active safety gate (Option A), `wallpaper_submit` validates and stages the project as `ready` in Evergarden Creator Studio without uploading directly; guide the user to open Evergarden Creator Studio (`⋯ menu → Creator Studio`), review the preview card, confirm rights, and click **Submit for Review** themselves.
+   - Check review status and feedback later via `creator_project_list` (with `sync: true`) or `submissions_list` (CLI: `evergarden ctl sub ls`).
 
 
 ---

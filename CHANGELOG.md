@@ -2,6 +2,52 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.46 (2026-12-14)
+
+### Fixes / 问题修复
+- 修复了 Windows 在未重启期间连续收到多个版本更新后，点击「更新并重启」可能因文件被占用而失败的问题；同时避免后台预下载失败时反复重试，并确保待重启期间复制的 Agent 控制配置始终指向永久程序路径。
+  - *Fixed an issue on Windows where clicking "Update and Restart" could fail with an access-denied error if multiple updates arrived before restarting, prevented repeated background update downloads after an installation failure, and ensured copying Agent control configuration while an update is pending always points to the permanent application path.*
+
+## v1.3.46-beta.1 (2026-12-13)
+
+### Fixes / 问题修复
+- 修复了 Windows 在部分磁盘挂载或路径映射环境下，园刊、壁纸或 Wallpaper Engine 动图缩略图可能打不开的问题。
+  - *Fixed an issue on Windows where Journals, wallpapers, or Wallpaper Engine animated thumbnails could fail to open on certain disk layouts or drive mappings.*
+- 修复了插件自动更新与手动更新同时进行时可能发生冲突，导致更新回滚或误报失败的问题。
+  - *Fixed a timing conflict when automatic and manual plugin updates ran at the same time, preventing unexpected rollbacks and false failure alerts.*
+- 改进了 Windows 上网页壁纸在系统网页组件异常重置后的自动恢复能力，并修复了桌面目录经云盘同步重定向时安装程序无法创建桌面快捷方式的问题。
+  - *Improved web wallpaper recovery on Windows when the browser component resets, and fixed desktop shortcut creation in the Windows installer when the Desktop folder is redirected by cloud sync.*
+- 修复了 macOS 在切换壁纸过程中遇到外接显示器休眠或断开时可能误报显示错误的问题。
+  - *Fixed spurious display errors on macOS when a monitor disconnects or wakes from sleep while switching wallpapers.*
+- 将匿名使用统计的默认频率由每周一次调整为每天一次，以便更准确了解各版本稳定性；此前已手动选择「每周」或「关闭」的设置保持不变，也可随时在「设置 → 关于」中调整。
+  - *Changed the default cadence of anonymous usage statistics from weekly to daily to better reflect active versions; existing Weekly or Off choices are preserved, and you can adjust this anytime in Settings → About.*
+
+## v1.3.45-beta.3 (2026-12-12)
+
+### Fixes / 问题修复
+- 修复正式版更新域名白名单拦截 Alpha 内测通道的问题，解锁内测码后现可正常检测并完成应用内 Alpha 更新。
+  - *Fixed an allowlist issue in release builds that prevented unlocked Alpha channel testers from detecting and downloading Alpha updates.*
+
+## v1.3.45-beta.2 (2026-12-12)
+
+### What's New / 新功能
+- 在「设置 → 关于 → 更新通道」旁新增受控 Alpha 内测通道入口（输入内测码解锁），并升级「刊物」页支持展示多本已解锁刊物。
+  - *Added an invite-gated Alpha update channel entry beside Update Channel in Settings → About, and upgraded the Journals tab to support displaying multiple unlocked journals side by side.*
+
+### Fixes / 问题修复
+- 打磨了「设置 → 关于」与好友邀请码的说明文案，并在账号余额与充值说明中明确标注余额及赠金仅限消费官方内容。
+  - *Refined Settings → About and invite-code descriptions, and clarified that account balance and bonus credits apply to official Evergarden content only.*
+
+## v1.3.45-beta.1 (2026-12-11)
+
+### What's New / 新功能
+- 右上角菜单新增「创作与投稿」：支持从文件夹、单个视频或图片新建壁纸草稿，也可复制指引与 AI 助手共创并自动同步项目；投稿前可预览市场卡片与体积、一键导入本地桌面试播，并在「审核进度」中随时查看审核反馈。
+  - *Added Create & Submit in the top-right menu: start wallpaper drafts from a folder, video, or image—or co-create with your AI assistant with automatic draft sync—preview the market card and size budget, test wallpapers on your desktop, and track review feedback under Submissions.*
+
+### Fixes / 问题修复
+- 修复了刊物与壁纸合集展开时，若恰逢后台刷新或卡片阴影切换可能出现动画跳变的问题。
+  - *Fixed an issue where expanding Journal and wallpaper collection stacks could jump mid-animation when a background refresh ran or as card shadows transitioned.*
+
 ## v1.3.44 (2026-12-11)
 
 ### Fixes / 问题修复
