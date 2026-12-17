@@ -2,6 +2,14 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.49 (2026-12-18)
+
+### What's New / 新功能
+- 全新上线免费官方刊物《自由诗》与第 01 期创刊号，收录四支开源高清自然白噪音动态壁纸（斯瓦蒂黑岩瀑、绿谷林瀑、松林落雪、碧海白浪），所有用户无需登录即可直接在书架或市场浏览、下载与整组轮换，支持断网保留已缓存内容。
+  - *Added the new official free journal "Free Verse" featuring Issue 01: four openly licensed high-definition dynamic wallpapers with independent ambient soundscapes (Svartifoss Basalt Falls, Emerald Gorge Cascade, Snowfall in Pine Woods, and Turquoise Surf), ready to browse, download, and rotate without signing in.*
+- 为《自由诗》绘制了暖纸与青夜双主题花鸟画书架封面及市场延展长卷，并优化了多本刊物并列切换时的展开收起动效。
+  - *Added a bespoke botanical cover and widened scroll banner for Free Verse across the Journal shelf and Market, along with smoother transitions when switching between multiple journals.*
+
 ## v1.3.48 (2026-12-17)
 
 ### What's New / 新功能
