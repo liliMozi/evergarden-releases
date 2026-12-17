@@ -2,6 +2,18 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.48 (2026-12-17)
+
+### What's New / 新功能
+- 为「已解决反馈」通知新增感谢信笺：现已支持一键收藏感谢信、导出暖纸信笺纪念图片，并可在「设置 → 账号」按「已收藏 / 全部」随时翻阅，登录账号后自动跨设备同步。
+  - *Added personal thank-you letters to resolved feedback notices: you can now bookmark letters, export a keepsake warm-paper stationery image, browse Saved and All letters under Settings -> Account, and sync them across devices when signed in.*
+
+### Fixes / 问题修复
+- 修复了大体积刊物壁纸在慢速网络下可能提前中断下载的问题，并将下载超时提示与离线错误区分开，超时后保留已下载进度以便继续获取。
+  - *Fixed an issue where large journal wallpaper downloads could cancel prematurely on slow connections, and separated slow-network timeout prompts from offline errors while preserving partial download progress.*
+- 修复了在 Windows 上将 Wallpaper Engine 目录放在非系统盘时，可能因磁盘默认权限差异导致列表显示为空的问题，并在系统拒绝读取文件夹时给出明确提示。
+  - *Fixed an issue on Windows where Wallpaper Engine folders located on secondary drives with custom permissions could show zero items instead of loading or prompting for folder access.*
+
 ## v1.3.47 (2026-12-17)
 
 ### What's New / 新功能
