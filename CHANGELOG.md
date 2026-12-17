@@ -2,6 +2,16 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.50 (2026-12-18)
+
+### What's New / 新功能
+- undefined
+  - *undefined*
+
+### Fixes / 问题修复
+- undefined
+  - *undefined*
+
 ## v1.3.49 (2026-12-18)
 
 ### What's New / 新功能
