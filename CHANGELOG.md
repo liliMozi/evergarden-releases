@@ -2,6 +2,50 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.47 (2026-12-17)
+
+### What's New / 新功能
+- 焕新「你反馈的问题已解决」通知卡片，直观展示修复版本、原反馈摘要与对应的更新内容，并支持一键查看完整更新日志。
+  - *Redesigned the "Your Reported Issue Was Resolved" notice to show the fixing version, a summary of your original report, the matching update entries, and a direct shortcut to the full release notes.*
+- 在开启匿名使用统计时，现已支持通过 Agent 控制发送反馈，发送前提供预览与二次确认，并会自动剔除误粘贴的凭据或本机文件路径。
+  - *Agent control can now submit feedback with a two-step preview and confirmation when anonymous usage statistics are enabled, and feedback messages automatically redact accidentally pasted credentials or local file paths before sending.*
+
+### Fixes / 问题修复
+- 修复了下载刊物壁纸时，因登录状态或授权需要刷新而直接弹出英文报错的问题；现在会自动刷新凭据重试，需要重新登录时也会给出清晰的中文提示。
+  - *Fixed an issue where downloading journal wallpapers could fail with a raw authorization error when a sign-in session needed refreshing; Evergarden now refreshes credentials automatically and shows clear guidance if re-signing in is required.*
+- 修复了「设置 → 账号」中「最近邀请记录」折叠按钮点击后无法收起列表的问题。
+  - *Fixed the collapse button on the "Recent Invites" list in Account settings not hiding the list when clicked.*
+- 修复了 Windows 11 多屏环境下，桌面壁纸可能隐入系统背景后方但界面仍显示正在播放的问题。
+  - *Fixed an issue on multi-monitor Windows 11 setups where desktop wallpapers could disappear behind the system background while still showing as playing.*
+- 修复了 Windows 缺少系统视频解码扩展时，交互场景壁纸未给出清晰提示而在轮换期间重复报错的问题。
+  - *Fixed missing video codec prompts for interactive scene wallpapers on Windows when required system video extensions are not installed, avoiding repeated error alerts during playlist rotation.*
+- 修复了通过 Windows 安装程序覆盖升级或系统关机结束进程时，下次启动可能误报异常退出的问题。
+  - *Fixed false unexpected-exit reports when upgrading through the Windows installer or when the system closes Evergarden during shutdown.*
+- 改进了在 Windows 上添加 Wallpaper Engine 文件夹时的路径兼容性与失败提示。
+  - *Improved folder access compatibility and error prompts when adding Wallpaper Engine folders on Windows.*
+
+## v1.3.47-beta.2 (2026-12-16)
+
+### What's New / 新功能
+- 在开启匿名使用统计时，现已支持通过 Agent 控制发送反馈，发送前提供预览与二次确认，并会自动剔除误粘贴的凭据或本机文件路径。
+  - *Agent control can now submit feedback with a two-step preview and confirmation when anonymous usage statistics are enabled, and feedback messages automatically redact accidentally pasted credentials or local file paths before sending.*
+
+### Fixes / 问题修复
+- 修复了 Windows 11 多屏环境下，桌面壁纸可能隐入系统背景后方但界面仍显示正在播放的问题。
+  - *Fixed an issue on multi-monitor Windows 11 setups where desktop wallpapers could disappear behind the system background while still showing as playing.*
+- 修复了 Windows 缺少系统视频解码扩展时，交互场景壁纸未给出清晰提示而在轮换期间重复报错的问题。
+  - *Fixed missing video codec prompts for interactive scene wallpapers on Windows when required system video extensions are not installed, avoiding repeated error alerts during playlist rotation.*
+- 修复了通过 Windows 安装程序覆盖升级或系统关机结束进程时，下次启动可能误报异常退出的问题。
+  - *Fixed false unexpected-exit reports when upgrading through the Windows installer or when the system closes Evergarden during shutdown.*
+- 改进了在 Windows 上添加 Wallpaper Engine 文件夹时的路径兼容性与失败提示。
+  - *Improved folder access compatibility and error prompts when adding Wallpaper Engine folders on Windows.*
+
+## v1.3.47-beta.1 (2026-12-14)
+
+### What's New / 新功能
+- 焕新「你反馈的问题已解决」通知卡片，直观展示修复版本、原反馈摘要与对应的更新内容，并支持一键查看完整更新日志。
+  - *Redesigned the "Your Reported Issue Was Resolved" notice to show the fixing version, a summary of your original report, the matching update entries, and a direct shortcut to the full release notes.*
+
 ## v1.3.46 (2026-12-14)
 
 ### Fixes / 问题修复
