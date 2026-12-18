@@ -2,6 +2,12 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.54 (2026-12-18)
+
+### What's New / 新功能
+- 优化《星图》河口湖富士山远景层次：为远山加入更自然的空气透视雾化与克制的长焦轻微焦外，前景便利店与电线杆保持清晰锐利；远景天空新增柔和受光云层与随太阳方位变化的轻度镜头眩光，昼夜氛围更通透自然，同时保持原有低功耗与流畅表现。
+  - *Refined Lake Kawaguchi's Mount Fuji view in Starmap with natural atmospheric haze and subtle telephoto soft focus so the distant peak separates cleanly from the crisp foreground convenience store and utility poles, along with softly lit distant clouds and gentle solar glare across day, sunset, and night while preserving existing performance and low idle power.*
+
 ## v1.3.53 (2026-12-18)
 
 ### What's New / 新功能
