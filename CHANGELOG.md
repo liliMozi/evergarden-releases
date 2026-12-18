@@ -2,6 +2,20 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.53 (2026-12-18)
+
+### What's New / 新功能
+- 登录弹窗新增本机记住上次邮箱功能：下次重新登录时自动预填邮箱地址，并支持通过勾选开关或一键「清除已记住的邮箱」随时取消，仅存于本机且绝不保存验证码或登录凭据。
+  - *The email sign-in dialog can now remember your last used email address locally on this device and pre-fill it next time, with a checkbox and one-click Clear saved email option (verification codes and login credentials are never saved).*
+
+### Fixes / 问题修复
+- 修复了创作与投稿页面的两处问题：本地待提交壁纸项目在 macOS 与 Windows 上均正常显示封面缩略图，提交前的权利确认开关点击后会立即同步切换开关样式。
+  - *Fixed two issues in Creator Studio: local wallpaper projects now display their preview thumbnails properly on both macOS and Windows, and toggling the rights confirmation switch before submitting updates its visual state immediately.*
+- 优化了 Wallpaper Engine 水流动态壁纸的流动幅度和波纹节奏，修复了 Windows 端播放部分动态场景时帧率意外减半的问题，并减少了重复的后台日志记录。
+  - *Improved Wallpaper Engine water-flow animation so waves and currents move smoothly with natural amplitude and rhythm, fixed frame-rate drops to half speed during active playback on Windows, and reduced repetitive background log entries.*
+- 当壁纸资源超出旧版本支持上限时，改为明确提示升级应用，不再仅显示通用应用失败提示。
+  - *Added a clearer message when a wallpaper exceeds the resource limit supported by an older app version, prompting an update instead of showing a generic failure notice.*
+
 ## v1.3.52 (2026-12-18)
 
 ### What's New / 新功能
