@@ -2,15 +2,29 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.51 (2026-12-18)
+
+### What's New / 新功能
+- 《星图》动态壁纸新增地表着陆漫游体验：支持从轨道平滑穿云降落至金山岭长城、河口湖富士山、冰岛黑沙滩、撒哈拉沙漠、乌尤尼盐沼与土卫六遗迹等地标场景，并新增“随机”时间与宇航员显示开关。
+  - *Added 3D ground landing journeys to Starmap: descend smoothly through clouds from orbit to landmarks including the Great Wall at Jinshanling, Mount Fuji at Lake Kawaguchi, Iceland's black sand beach, the Sahara Desert, Salar de Uyuni, and Titan's ruins, with a new Random time option and traveler toggle.*
+- 为《星图》地表场景引入实时光线追踪光照与反射：在金山岭长城、河口湖富士山、冰岛黑沙滩、撒哈拉沙漠与土卫六遗迹中呈现更真实的砖石漫反射、雪山细节、湿润地面倒影与柔和接触阴影，同时保持轻量的日常后台占用。
+  - *Introduced real-time ray-traced lighting and reflections for Starmap's landing scenes—bringing realistic masonry bounce light, refined Mount Fuji snow details, wet-ground reflections, and soft contact shadows across the Great Wall, Mount Fuji, Iceland, the Sahara, and Titan while keeping background resource usage light.*
+- 优化 3D 场景资源按需流式加载与静置节能策略：将重型地表模型迁移出主程序并按场景流式载入，主程序体积保持精简，静止画面收敛后自动降低桌面重绘频率。
+  - *Optimized on-demand 3D scene streaming and idle power saving: moved heavy landing geometry into wallpaper packs for on-demand loading so the app stays slim, and automatically reduced desktop redraw frequency once still frames finish settling.*
+
+### Fixes / 问题修复
+- 修复了《星图》起飞穿云与多地标切换时的偶发卡顿、宇航员淡出重叠，以及河口湖便利店玻璃门在实时光影下的轻微闪烁问题。
+  - *Fixed occasional hitches when lifting off through clouds or switching Starmap landmarks, overlap artifacts during traveler fade-out, and subtle temporal shimmer on the Lake Kawaguchi storefront glass door.*
+
 ## v1.3.50 (2026-12-18)
 
 ### What's New / 新功能
-- undefined
-  - *undefined*
+- 新增云端驱动新刊物能力：支持从云端直接下发新刊物的日夜封面、延展长卷、多语名称与主题折角配色并离线缓存，今后开办全新刊物也无需再等待或升级客户端。
+  - *Enabled server-driven covers, localized titles, and styling for future journals so new official and free journals can launch directly to your shelf and Market without requiring an app update.*
 
 ### Fixes / 问题修复
-- undefined
-  - *undefined*
+- 修复了《自由诗》及扩展刊物页面中，远程壁纸预览缩略图显示空白以及壁纸包下载完成后提示无法打开的问题。
+  - *Fixed an issue in Free Verse and other additional journals where remote preview thumbnails appeared blank and wallpaper packs could report "unable to open" after downloading.*
 
 ## v1.3.49 (2026-12-18)
 
