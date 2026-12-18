@@ -2,6 +2,22 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.3.52 (2026-12-18)
+
+### What's New / 新功能
+- 为《星图》宇航员升级动态环境光照：在轨道飞行中自然响应行星背阴面遮挡与行星反光，穿云着陆时随白昼、黄昏、日落与夜色连续过渡，并在夜间自然映出河口湖便利店的温暖街景回光与冰岛极光染色，不再出现夜间边缘异常发亮的问题。
+  - *Upgraded the Starmap astronaut with physically grounded dynamic lighting across space and landing journeys: enters planetary shadow on the night side in orbit, catches soft planetshine and sky reflections, shifts smoothly through golden hour, dusk, and moonlight, and reflects local night ambience such as Lake Kawaguchi's warm storefront glow and Iceland's northern lights.*
+
+### Fixes / 问题修复
+- 修复了在 macOS 13–15（Ventura、Sonoma、Sequoia）上打开《星图》动态壁纸时可能无法加载的问题。
+  - *Fixed an issue on macOS 13–15 (Ventura, Sonoma, and Sequoia) where opening Starmap could fail instead of displaying the scene.*
+- 修复了 Windows 端打开《星图》时地球、云层、城市夜景与星空停留在低清晰度的问题；同时将首次载入准备移至后台进行，切换《星图》不再卡住界面，并显著降低显存占用。
+  - *Fixed an issue on Windows where Starmap's Earth, clouds, city lights, and starfield could remain blurry at low resolution on launch, moved initial scene preparation off the UI thread so switching to Starmap no longer freezes the panel, and reduced memory usage.*
+- 修复了 Windows 端进入冰岛黑沙滩着陆场景时的崩溃问题，并优化了旧版《星图》预览包的兼容处理，避免切换时卡顿。
+  - *Fixed a crash on Windows when opening Iceland's black sand beach landing scene, and improved compatibility with older Starmap preview packs so they no longer stutter.*
+- 修复了局域网跨设备联动中，远端屏幕播放额外刊物壁纸（如《星辰记·星图》）时缩略图破损的问题；同时补充离线本地缓存回退，远端暂时不可达时以暖纸占位柔和承接，不再露出系统破图图标。
+  - *Fixed broken thumbnails on paired LAN displays when showing wallpapers from extra journals such as Starlight, added offline thumbnail cache fallback, and replaced broken-image icons with a quiet warm-paper placeholder when a remote preview is temporarily unavailable.*
+
 ## v1.3.51 (2026-12-18)
 
 ### What's New / 新功能
