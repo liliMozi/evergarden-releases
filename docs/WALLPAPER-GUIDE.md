@@ -15,7 +15,7 @@ Evergarden supports four kinds of wallpaper you can author and import:
 - **Videos**: `.mp4`, `.mov`, `.m4v`. They loop continuously. See `video`, `loop`, and `sound`.
 - **Still images**: `.png`, `.jpg`, `.jpeg` (and `.heic` on macOS). See `image`.
 - **Web packages**: offline HTML/CSS/JS directories (`kind: "web"`) with strict sandboxing, on-demand pointer input, and optional host-brokered `state` / `storage`. See `web` and `properties`.
-- **Scene packages**: directories (`kind: "scene"`) with `evergarden.json`, `scene.json`, Kage shaders, optional textures, and properties. Rendered natively on Metal (macOS) and D3D11 (Windows). See `scene` and `properties`.
+- **Scene packages**: directories (`kind: "scene"`) with `evergarden.json`, `scene.json`, and either 2D Kage shaders/textures (`scene`) or a real-time ray-traced 3D world (`world.json` + optional `.glb` models, `scene3d`). Rendered natively on Metal (macOS) and D3D11 (Windows). See `scene`, `scene3d`, and `properties`.
 
 Multiple wallpapers or a single folder can also be bundled into a `.evergarden` archive for sharing. See `pack`.
 
@@ -40,7 +40,7 @@ Do not promise the user a specific power number: real usage depends on their mac
 
 ## Sections
 
-`overview`, `video`, `loop`, `sound`, `image`, `web`, `properties`, `scene`, `pack`, `deliver`. Call `wallpaper_guide` (or `evergarden ctl wallpaper guide --section <name> --raw`) with `section` set to one of them.
+`overview`, `video`, `loop`, `sound`, `image`, `web`, `properties`, `scene`, `scene3d`, `pack`, `deliver`. Call `wallpaper_guide` (or `evergarden ctl wallpaper guide --section <name> --raw`) with `section` set to one of them.
 
 
 ---
@@ -147,9 +147,10 @@ Declare `kind: "scene"`, `entry: "scene.json"`, `features` (every feature your s
 
 Evergarden routes scene wallpapers to distinct renderer paths — **do not mix paths in one scene**:
 
-- **Live Kage scene path (recommended for custom authoring)**: `layer.image`, `layer.shader`, `layer.group`, `effect`, `effect.multipass`, `blend.add`, `blend.multiply`, `blend.screen`, `live`, `input.clock`.
+- **Live Kage 2D scene path**: `layer.image`, `layer.shader`, `layer.group`, `effect`, `effect.multipass`, `blend.add`, `blend.multiply`, `blend.screen`, `live`, `input.clock`.
+- **Real-time ray-traced 3D scene path (`engine: "rt3d"`)**: `layer.3d` (optionally with `input.clock`). Data-driven 3D worlds (`world.json` + primitives or `.glb` models) running on Evergarden's native ray-tracing engine on macOS and Windows, with offline ray-traced `wallpaper_preview`. See `scene3d`.
 - **Interactive clips path** (video clip sequencer): `layer.clips`, `input.click`, `sound`, `sound.sfx`. Cannot mix with live layers (`image`/`shader`/`group`), and is not supported by offline `wallpaper_preview`.
-- **Internal / bridge paths** (not for general custom Kage scenes): `layer.3d` (built-in native 3D scene engine) and `format.we` (Wallpaper Engine 2D bridge).
+- **Internal / bridge paths**: `layer.3d` (built-in native 3D scene engine) and `format.we` (Wallpaper Engine 2D bridge).
 - **Parser-reserved tokens not yet enabled in the live renderer**: `input.cursor`, `live.backdrop`, `layer.particles`. Declaring them in `features` causes Evergarden to reject the scene as unsupported rather than silently degrading.
 
 ## `scene.json`
@@ -194,6 +195,200 @@ Evergarden can bake deterministic bottom layers into a hardware-decoded loop to 
 2. Run `wallpaper_check` (or `evergarden ctl wallpaper check --path <dir>`) to verify structure, features, and bake split mode.
 3. Run `wallpaper_preview` (or `evergarden ctl wallpaper preview --path <dir> --out <dir>/preview.png`) to inspect rendered frames offline.
 4. Import the directory or `.evergarden` archive (`pack`, `deliver`).
+
+
+---
+
+
+# 3D Ray-Traced Scene Wallpapers (`engine: "rt3d"`)
+
+Evergarden includes a built-in native real-time **ray-tracing 3D engine** (`engine: "rt3d"`) that runs identically on macOS and Windows with temporal reconstruction and edge-preserving denoising.
+
+Creators, AI Agents, and wallpaper-source plugins supply **pure scene data** (`world.json`, optional `.glb` glTF 2.0 models, and optional PNG/JPEG textures) — **no shaders or platform GPU code are required**. Any wallpaper or plugin that ships an `rt3d` scene automatically inherits Evergarden's native hardware/compute ray tracing, soft sun shadows, 1-bounce colored global illumination, glossy/water/metallic reflections, glass refraction, volumetric distant clouds, aerial perspective fog, and power-aware frame pacing.
+
+## Package layout
+
+```
+my-3d-world/
+  evergarden.json
+  scene.json
+  world.json
+  preview.png
+  models/
+    hero.glb          # optional binary glTF 2.0 models (with embedded PBR materials & textures)
+  textures/
+    stone.png         # optional PNG/JPEG albedo textures
+```
+
+Keep all paths relative, ASCII, and inside the package directory.
+
+## `evergarden.json`
+
+Declare `kind: "scene"`, `entry: "scene.json"`, and `"features": ["layer.3d"]`. Add `"input.clock"` to `features` and `"clock"` to `inputs` if you drive sun position from local time of day. Define user-configurable `properties` (see `properties`) for camera views, ray-tracing toggles, lighting mood, or speed:
+
+```json
+{
+  "id": "sunlit-courtyard",
+  "version": "1.0.0",
+  "title": "Sunlit Courtyard",
+  "description": "A sunlit travertine courtyard with rippling reflective pool, floating golden orb, refracting crystal ring, and warm glowing lantern.",
+  "kind": "scene",
+  "entry": "scene.json",
+  "preview": "preview.png",
+  "features": ["layer.3d"],
+  "properties": [
+    {
+      "key": "view",
+      "title": "Camera",
+      "type": "enum",
+      "options": ["front", "low"],
+      "labels": ["Courtyard", "Waterline"],
+      "default": "front"
+    },
+    {
+      "key": "rt",
+      "title": "Ray Tracing",
+      "type": "bool",
+      "default": true
+    }
+  ]
+}
+```
+
+## `scene.json`
+
+Point a single `scene3d` layer to `"engine": "rt3d"` and `"scene": "world.json"`:
+
+```json
+{
+  "canvas": { "width": 1920, "height": 1080 },
+  "layers": [
+    {
+      "id": "world",
+      "type": "scene3d",
+      "engine": "rt3d",
+      "scene": "world.json"
+    }
+  ]
+}
+```
+
+## `world.json` schema
+
+```json
+{
+  "version": 1,
+  "camera": {
+    "position": [0.0, 2.35, 6.4],
+    "target": [0.0, 0.95, -0.2],
+    "fov": 40,
+    "presetProp": "view",
+    "presets": {
+      "front": { "position": [0.0, 2.35, 6.4], "target": [0.0, 0.95, -0.2], "fov": 40 },
+      "low":   { "position": [-2.6, 0.95, 4.8], "target": [0.0, 1.05, -0.2], "fov": 44 }
+    },
+    "drift": { "amplitude": [0.18, 0.06, 0.0], "speed": 0.12 }
+  },
+  "environment": {
+    "sky": {
+      "zenith": [0.12, 0.30, 0.68],
+      "horizon": [0.92, 0.76, 0.62],
+      "ground": [0.14, 0.13, 0.12],
+      "exposure": 1.05
+    },
+    "sun": {
+      "azimuth": 48,
+      "elevation": 24,
+      "color": [1.0, 0.91, 0.76],
+      "intensity": 3.8,
+      "angularRadius": 2.0,
+      "followClock": false
+    },
+    "fog": {
+      "color": [0.85, 0.76, 0.68],
+      "start": 14,
+      "density": 0.012
+    },
+    "clouds": {
+      "enabled": true,
+      "coverage": 0.45,
+      "altitude": 42,
+      "speed": 0.01
+    }
+  },
+  "rayTracing": {
+    "enabled": true,
+    "enabledProp": "rt",
+    "shadows": true,
+    "gi": true,
+    "reflections": true,
+    "denoiser": true,
+    "shadowSoftness": 1.1,
+    "giIntensity": 1.1,
+    "reflectionIntensity": 1.0
+  },
+  "lights": [
+    { "position": [-2.0, 1.95, 0.8], "color": [1.0, 0.68, 0.36], "intensity": 5.5, "radius": 8.0 }
+  ],
+  "materials": {
+    "travertine": { "baseColor": [0.82, 0.78, 0.72], "roughness": 0.72, "metallic": 0.0 },
+    "terracotta": { "baseColor": [0.76, 0.32, 0.22], "roughness": 0.62, "metallic": 0.0 },
+    "water":      { "baseColor": [0.05, 0.13, 0.17], "roughness": 0.03, "ior": 1.333, "reflectivity": 0.96, "waterWave": 0.014 },
+    "gold":       { "baseColor": [0.96, 0.78, 0.38], "roughness": 0.10, "metallic": 0.96 },
+    "glass":      { "baseColor": [0.88, 0.96, 1.0],  "roughness": 0.03, "ior": 1.52, "transmission": 0.78, "reflectivity": 0.92 },
+    "lantern":    { "baseColor": [1.0, 0.90, 0.72],  "roughness": 0.20, "emissive": [5.5, 3.6, 1.6] }
+  },
+  "objects": [
+    { "id": "floor",   "primitive": "plane",    "size": [22, 22], "material": "travertine", "position": [0, 0, 0] },
+    { "id": "pool",    "primitive": "plane",    "size": [6.8, 4.4], "material": "water", "position": [0, 0.02, 0.5] },
+    { "id": "wall",    "primitive": "box",      "size": [6.4, 2.8, 0.35], "material": "terracotta", "position": [0, 1.4, -2.5] },
+    { "id": "gold_orb","primitive": "sphere",   "radius": 0.62, "material": "gold", "position": [0, 1.12, 0.1], "motion": { "type": "float", "amplitude": 0.06, "speed": 0.8 } },
+    { "id": "ring",    "primitive": "torus",    "radius": 1.08, "tube": 0.10, "material": "glass", "position": [0, 1.12, 0.1], "rotation": [64, 22, 0] },
+    { "id": "lantern", "primitive": "sphere",   "radius": 0.20, "material": "lantern", "position": [-2.0, 2.05, 0.65] }
+  ]
+}
+```
+
+### Key fields
+
+- **Materials (`materials`)**:
+  - `baseColor` (`[r, g, b]` in sRGB `0..1`), `baseColorMap` (relative PNG/JPEG path), `uvScale` (`[u, v]`).
+  - `roughness` (`0.02..1`), `metallic` (`0..1`), `emissive` (`[r, g, b]` HDR radiance — illuminates nearby matte surfaces through ray-traced GI!).
+  - `ior` (default `1.5`; `1.333` for water, `1.52` for crystal/glass), `transmission` (`0..1` enables real ray-traced refraction + Fresnel reflection), `reflectivity` (`0..1` triggers real-time ray-traced reflections), `waterWave` (`0..0.05` animates gentle water surface ripples).
+- **Objects (`objects`)**:
+  - Built-in primitives: `"plane"` (`size: [w, d]`), `"box"` (`size: [w, h, d]`), `"sphere"` (`radius`), `"cylinder"` (`radius`, `height`), `"torus"` (`radius`, `tube`).
+  - Binary glTF 2.0 models: set `"glb": "models/hero.glb"`. Embedded glTF PBR base colors, roughness/metallic factors, node transforms, and embedded PNG/JPEG base-color textures are imported automatically (you can also override with `"material"`).
+  - Transform: `position` (`[x, y, z]`), `rotation` (Euler degrees `[rx, ry, rz]`), `scale` (`[sx, sy, sz]`).
+  - Procedural motion (`motion`): `"float"`, `"spin"`, `"orbit"`, or `"sway"` with `axis`, `amplitude`, `speed`, `phase`.
+- **Lights & Atmosphere**:
+  - Up to **8** dynamic point lights in `lights` (`position`, `color`, `intensity`, `radius`).
+  - Set `"sun": { "followClock": true }` (with `"input.clock"` in `evergarden.json`) to sweep the sun across the sky by local time of day.
+  - Set `"clouds": { "enabled": true }` for lightweight analytic distant volumetric clouds and `"fog"` for aerial perspective haze.
+- **Property bindings**:
+  - `camera.presetProp` binds an `enum` property to named `camera.presets`.
+  - `rayTracing.enabledProp` binds a `bool` property to toggle real-time ray tracing.
+  - `environment.sun.azimuthProp` / `elevationProp` bind `number` sliders to sun angle.
+
+## Safety budgets & performance tips
+
+Evergarden validates every `rt3d` package as untrusted input:
+
+- `world.json`: at most **256 KiB**
+- Each `.glb` file: at most **64 MiB**
+- At most **256** objects, **64** unique meshes, **500,000** total triangles, **16** textures (each up to **4096×4096**, **64 MiB** total decoded RGBA)
+- All paths stay inside the package directory; no symlinks or `..` traversal.
+
+Performance tips:
+- Static scenes (no animated `motion` or moving lights) automatically converge temporally and drop to low-power cruise cadence once settled.
+- Keep hero `.glb` meshes between **5,000 and 120,000 triangles** for crisp silhouettes and sub-3ms GPU ray tracing at 1080p/4K.
+- Combine matte bounce surfaces (stone, plaster, wood, sand) with a few glossy/water/glass/emissive accents so soft shadows, colored GI, and reflections stand out naturally.
+
+## Authoring workflow
+
+1. Write `evergarden.json`, `scene.json`, `world.json`, and any `.glb` / texture assets.
+2. Run `wallpaper_check` (CLI: `evergarden ctl check --path <abs-dir>`) to verify schema, `.glb` integrity, paths, property bindings, and triangle/texture budgets.
+3. Run `wallpaper_preview` (CLI: `evergarden ctl preview --path <abs-dir> --out <abs-dir>/preview.png --width 960 --height 540`) — Evergarden's built-in offline ray-traced preview renders a PNG directly with zero GPU or App dependency!
+4. Save & package into Creator Studio (`creator_project_save` / `wallpaper_pack`), import locally, and preview live on screen (`deliver`).
 
 
 ---
@@ -453,7 +648,7 @@ Use `wallpaper_pack` (CLI: `evergarden ctl pack --path <abs-dir> [--out <abs.eve
 # Deliver
 
 1. **Check.** Run `wallpaper_check` (CLI: `evergarden ctl wallpaper check --path <abs>`) on a video file or scene package directory. An `error` means Evergarden cannot show it. `suggestion` and `note` items are advice: apply them when they fit the user's goal, and summarize any relevant trade-offs in plain words.
-2. **Preview (scenes).** For a live scene package, run `wallpaper_preview` (CLI: `evergarden ctl wallpaper preview --path <abs> --out <abs>/preview.png`) to render and inspect a PNG offline before importing.
+2. **Preview (scenes & 3D).** For a 2D live scene or ray-traced 3D (`engine: "rt3d"`) package, run `wallpaper_preview` (CLI: `evergarden ctl wallpaper preview --path <abs> --out <abs>/preview.png`) to render and inspect a PNG offline before importing.
 3. **Save & Package to Creator Studio.** Call `creator_project_save` (CLI: `evergarden ctl creator save --path <abs> --title-zh "..." --title-en "..." --category nature --tags '["tag1","tag2"]'`) to register/update the wallpaper in Evergarden's local Creator Studio, run checks, and bundle a verified `.evergarden` archive (you can also run `wallpaper_pack` standalone). The project immediately appears in Evergarden's Creator Studio panel (`⋯ menu → Creator Studio`).
 4. **Import locally (optional).** Call `library_import` (CLI: `evergarden ctl library import --source local --paths '["<abs>"]'`) with absolute paths to files, wallpaper directories, or `.evergarden` archives. Optionally pass `folder` (from `library_folders`).
 5. **Show locally (optional).** Changing what is on the user's screen is their choice: ask first unless they already asked for it. Then call `stages_list` and `stages_apply` (CLI: `evergarden ctl stages list`, `evergarden ctl stages apply --stage <id> --source local --item <id>`).

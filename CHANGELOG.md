@@ -2,6 +2,14 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.5.0 (2026-12-19)
+
+### What's New / 新功能
+- 全新支持 Evergarden 自研实时光线追踪 3D 引擎（macOS 与 Windows 双端同步）：3D 壁纸与创作者作品现在可直接呈现自然的软阴影、真实环境反光与色彩漫反射、水面波纹倒影、玻璃折射与大气光影，让 3D 画面更有质感、更加漂亮。
+  - *Added Evergarden's self-developed real-time ray-tracing 3D engine on both macOS and Windows: 3D wallpapers and creator packages now render with natural soft shadows, colored light bounce, crisp water and metallic reflections, glass refraction, atmospheric fog, and distant clouds for dramatically richer, lifelike 3D imagery.*
+- 新增单张壁纸一键原地更新：刊物或市场壁纸发布新版时，壁纸卡片右上角会常驻升级按钮，点击即可单独更新该壁纸并立即在桌面生效，无需升级整个应用，原有参数设置、喜欢状态与各屏分配均完整保留。
+  - *Added one-click individual wallpaper updates: when a newer version of a journal or market wallpaper is available, an update button appears in the top-right corner of the card so you can refresh that wallpaper in place without reinstalling the app while keeping all your preferences, favorites, and screen assignments intact.*
+
 ## v1.3.54 (2026-12-18)
 
 ### What's New / 新功能
