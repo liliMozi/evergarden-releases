@@ -2,6 +2,20 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.5.2 (2026-12-21)
+
+### What's New / 新功能
+- 升级 Evergarden 双端实时光追 3D 引擎的画质与能效表现：阴影与反射更干净锐利，动态过渡更平滑，画面静止时显著降低显卡负载与整机耗电。
+  - *Upgraded Evergarden's real-time 3D ray-tracing engine on both macOS and Windows with sharper shadows, cleaner reflections, smoother transitions, and substantially lower GPU usage and power draw when the desktop is steady.*
+- 更新《星图》（可在《星辰记》卡片一键升级壁纸）：新增独立「月球」轨道视角，将「月球地出」重构为第三人称月球与右上角地球同框构图；金山岭长城新增随真实月相变化的星月夜光与月影，并大幅提升远处城楼与山脊石墙的清晰度。
+  - *Updated Starmap (one-click wallpaper update available in Starlight): added a standalone Moon orbital view, redesigned Earthrise into a third-person framing with Earth rising in the upper-right sky, and added real-phase moonlight, lunar shadows, and clearer distant watchtowers to the Great Wall.*
+
+### Fixes / 问题修复
+- 修复 macOS 下切换 3D 场景后重新打开壁纸可能闪退或闪烁的问题，并彻底阻止本地图形缓存异常膨胀。
+  - *Fixed a macOS graphics cache issue that could cause 3D wallpapers to flicker or close on launch after switching scenes, and stopped the local graphics cache from growing unnecessarily.*
+- 修复《星图》河口湖便利店货架与售货机边缘的细微高光闪烁、夜间移动星空出现残影光晕，以及白天撒哈拉沙丘与远处山脊轮廓黑边锯齿的问题。
+  - *Fixed subtle specular edge flickering on shelves and vending machines in Lake Kawaguchi, removed trailing glow halos behind moving night stars, and eliminated dark sawtooth edges along sunlit Sahara sand dunes and distant mountain ridges.*
+
 ## v1.5.1 (2026-12-21)
 
 ### What's New / 新功能
