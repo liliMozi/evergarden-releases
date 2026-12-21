@@ -2,6 +2,26 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.5.1 (2026-12-21)
+
+### What's New / 新功能
+- 壁纸库顶栏新增可折叠搜索（支持 Cmd+F / Ctrl+F 唤起、多关键词匹配、Esc 清空或收起），并将大型 Wallpaper Engine 壁纸库的列表显示上限提升至 5,000 张。
+  - *Added collapsible library search (Cmd+F / Ctrl+F with multi-keyword filtering and Esc to clear or close) and raised the large Wallpaper Engine library display limit to 5,000 wallpapers.*
+- 壁纸卡片或顶部显示器条中的长名称被省略号截断时，鼠标悬停或键盘聚焦都会浮出自动换行的完整名称提示。
+  - *Added wrapped full-title tooltips when long wallpaper names in cards or the top display bar are truncated with an ellipsis, visible on hover or keyboard focus.*
+
+### Fixes / 问题修复
+- 修复了「设置 → 账号」里的感谢信点击后无法打开的问题。
+  - *Fixed thank-you letters in Settings -> Account not opening when clicked.*
+- 修复了后台同步资料或头像与登录续期并发保存时意外掉登录的问题，并补齐保存重试、脱敏后的失效诊断记录以及服务端同设备短时重试宽限保护。
+  - *Fixed unexpected account sign-outs when profile or avatar syncing overlapped with session renewal, and added save retries, sanitized sign-out diagnostics, and a brief same-device retry grace window on the server.*
+- 大幅提升大型 Wallpaper Engine 壁纸库的打开速度与滚动流畅度：加快了 3D 场景筛查、为超大封面与动图生成压缩缩略图缓存，并启用列表按需加载。
+  - *Greatly improved large Wallpaper Engine library opening speed and scrolling smoothness through faster 3D scene filtering, cached compressed thumbnails, and on-demand card loading.*
+- 降低了播放 Wallpaper Engine 视频壁纸及面板隐藏期间的内存占用：闲置隐藏面板会自动休眠降低消耗，切换或关闭视频后会及时回收画面缓存。
+  - *Reduced memory usage when playing Wallpaper Engine video wallpapers and while the panel is hidden by putting idle panels to sleep and reclaiming graphics memory promptly.*
+- 提升了视频壁纸启动稳定性与程序正常退出可靠性，减少打开视频超时和异常退出。
+  - *Improved video wallpaper startup reliability and clean app exit stability, reducing video open timeouts and unexpected exits.*
+
 ## v1.5.0 (2026-12-19)
 
 ### What's New / 新功能
