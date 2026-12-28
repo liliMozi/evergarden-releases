@@ -2,6 +2,40 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.5.5 (2026-12-28)
+
+### What's New / 新功能
+- 《星图》的富士山街景重新制作：雨后的地面映出店铺、天空和车辆，黄昏从橙色过渡到深蓝，店里灯光明亮、货架齐全。
+  - *Rebuilt the Mount Fuji street in Starmap: wet asphalt reflects the shop, sky, and parked cars, dusk transitions from orange to deep blue, and the shop interior is lit and stocked.*
+- 《星图》着陆画面更真实：长城换成有质感的青砖，富士山街景与雪线重新修整，升空和下降途中地面细节也保持清晰；地球各景点之间切换时直接在云层中穿行，宇航员动作更自然。
+  - *Upgraded Starmap landings with authentic Great Wall brickwork, refined Mount Fuji streets and snow line, full ground detail through climb and descent, in-cloud travel between Earth sites, and more natural astronaut motion.*
+- 正在使用的刊物壁纸有新版本时会自动更新，你调过的设置保持不变。
+  - *Active journal wallpapers now update automatically when a new release arrives while preserving your custom settings.*
+- 网页壁纸现在可以播放声音，并跟随每块屏幕的壁纸音量、静音和自动避让。
+  - *Web wallpapers can now play sound, following each display's wallpaper volume, mute, and automatic ducking.*
+- 大幅提升主面板滚动、切页、预览开合、拖拽壁纸与设置页的跟手度和流畅度（大型壁纸库尤为明显），同时降低显卡与内存占用，暖纸观感保持不变。
+  - *Significantly improved panel scrolling, tab switching, preview expansion, drag tracking, and Settings responsiveness—especially in large libraries—while reducing graphics and memory load and keeping the warm-paper look.*
+- 加快双端切换与恢复 3D 壁纸的显示速度，优化面板关闭后再次打开的衔接体验，并打磨按钮、勾选、折展、搜索框、提示与加载过渡等交互细节。
+  - *Sped up switching and resuming 3D wallpapers on both macOS and Windows, smoothed reopening the panel after closing, and polished micro-interactions across buttons, checkmarks, folds, search, tooltips, and loading states.*
+
+### Fixes / 问题修复
+- [Windows] 修复多处可能导致应用意外退出的问题：播放带背景音频的 Wallpaper Engine 场景、电脑休眠唤醒或切换显示器与 HDR 模式，以及长时间播放动态壁纸时更加稳定。
+  - *[Windows] Fixed several Windows crashes when playing Wallpaper Engine scenes with background audio, after waking from sleep or switching displays/HDR modes, and during long-running wallpaper playback.*
+- [Windows] 提升开机登录或资源管理器重启后把壁纸放到桌面上的稳定性，减少短暂的加载失败提示。
+  - *[Windows] Improved reliability placing wallpapers on the desktop right after sign-in or when Windows Explorer restarts, reducing brief load failures.*
+- [Windows] 改进 Windows 安装程序：避免受残留临时文件占用影响、在所选目录缺少写入权限时给出更明确的换路径提示，并在覆盖安装前留出更充裕时间等待旧版正常退出。
+  - *[Windows] Improved the Windows installer to handle locked temporary files, give clearer folder-permission guidance, and wait longer for a running copy of Evergarden to exit cleanly before upgrading.*
+- [Windows] 修复更新后《星图》第一次飞往部分景点时画面卡住数秒的问题。
+  - *[Windows] Fixed Starmap freezing for several seconds on the first flight to some places after an update.*
+- 修复许多 Wallpaper Engine 壁纸特效异常、图层错位、粒子和文字显示不对，以及人物头发等部位缺失的问题。
+  - *Fixed many Wallpaper Engine wallpapers showing broken effects, misplaced layers, wrong particles or text, and missing character parts such as hair.*
+- 插件命令执行完成后立即刷新操作列表并在执行期间防止重复点击，修复多步骤引导插件偶发提示找不到命令的问题。
+  - *Plugin actions now refresh immediately after completing and prevent duplicate clicks while running, fixing occasional "command not found" errors in multi-step plugins.*
+- [macOS] 修复《星图》夜晚着陆偶发单帧渲染失败、音频输出快速切换时场景音频重启偶发闪退的问题；短促系统提示音不再压低壁纸声音，切换耳机或音箱后声音恢复更可靠。
+  - *[macOS] Fixed rare Starmap night-landing frame errors and scene audio restart crashes during rapid audio output switching; brief system alerts no longer duck wallpaper audio and recovery after changing headphones or speakers is more reliable.*
+- 修复官方书架与园刊叠放壁纸展开被裁切在格子内的问题，恢复完整柔和外投影与焦点环，并确保每本园刊顶部只保留一个整刊轮播位。
+  - *Fixed stacked decks in Built-in shelves and Journals clipping cards inside grid cells on expand, restored full outer shadows and focus rings, and kept a single whole-journal rotation slot at the top of each journal.*
+
 ## v1.5.2 (2026-12-21)
 
 ### What's New / 新功能
