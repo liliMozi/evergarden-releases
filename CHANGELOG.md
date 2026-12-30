@@ -2,6 +2,18 @@
 
 All notable releases of **Evergarden** for macOS and Windows.
 
+## v1.5.6 (2026-12-31)
+
+### Fixes / 问题修复
+- [Windows] 修复了在 Windows 上打开系统「另存为」或「打开」文件对话框后，桌面壁纸可能消失且关闭对话框后无法自动恢复的问题；资源管理器重启后现在也会自动恢复桌面壁纸。
+  - *[Windows] Fixed an issue on Windows where opening a system Save or Open file dialog could make desktop wallpapers disappear and fail to recover after closing the dialog; wallpapers also now recover automatically if Windows Explorer restarts.*
+- [Windows] 修复了 Windows 上打开《赶稿》等交互动态壁纸时可能卡住直至加载超时的问题，并提升不同显卡环境下视频壁纸首帧启动的成功率。
+  - *[Windows] Fixed an issue on Windows where opening interactive clip wallpapers such as On Deadline could hang until timing out, and improved first-frame video wallpaper startup reliability across graphics drivers.*
+- [Windows] 改进 Windows 安装与卸载体验：覆盖升级时减少文件占用冲突并更可靠地等待旧版退出，在安装目录直接双击卸载程序现在也能正常启动卸载。
+  - *[Windows] Improved the Windows installer and uninstaller: reduced file-lock conflicts during in-place upgrades, waited more reliably for the previous copy to exit, and allowed double-clicking the uninstaller in the install folder directly to start uninstalling.*
+- 退出或重启 Evergarden 时会立即中止正在等待加载的壁纸任务，避免退出卡顿并让关闭过程更干脆。
+  - *Quitting or restarting Evergarden now immediately cancels any slow wallpaper load in progress so the app exits cleanly without hanging.*
+
 ## v1.5.5 (2026-12-28)
 
 ### What's New / 新功能
